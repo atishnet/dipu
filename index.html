@@ -13,13 +13,13 @@
     theme: {
       extend: {
         colors: {
-          paper: '#F4F5F0',
-          paperAlt: '#E9ECE3',
-          ink: '#161B16',
-          muted: '#4B554A',
-          line: '#D5DDD0',
-          accent: '#2F4A35',
-          accentSoft: '#E1EAE2'
+          paper: '#F7F8FA',      // Crisp Alabaster / Light Slate Paper
+          paperAlt: '#EEF1F5',   // Soft Card Surface
+          ink: '#0F172A',        // Deep Slate Charcoal (High Contrast)
+          muted: '#475569',      // Slate Muted Text
+          line: '#CBD5E1',       // Clean Hairline Divider
+          accent: '#1E3A5F',     // Executive Steel Navy
+          accentSoft: '#E2E8F0'  // Subtle Selection / Tint
         },
         fontFamily: {
           serif: ['Newsreader', 'Georgia', 'serif'],
@@ -33,12 +33,15 @@
 <style>
   html { scroll-behavior: smooth; }
   body {
-    background-color: #F4F5F0;
-    color: #161B16;
+    background-color: #F7F8FA;
+    color: #0F172A;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
-  .editorial-rule { border-color: #D5DDD0; }
-  .drawer-backdrop { background: rgba(22, 27, 22, 0.45); backdrop-filter: blur(2px); }
+  .editorial-rule { border-color: #CBD5E1; }
+  .drawer-backdrop {
+    background: rgba(15, 23, 42, 0.50);
+    backdrop-filter: blur(2px);
+  }
 </style>
 </head>
 <body class="antialiased selection:bg-accentSoft selection:text-accent">
@@ -223,8 +226,8 @@
       </div>
       <div class="space-y-3 text-sm">
         <div class="pb-3 border-b editorial-rule">
-          <div class="font-medium text-ink">B.Sc. in CSE / EEE (আপনার ডিগ্রি)</div>
-          <div class="text-muted text-xs mt-0.5">আপনার বিশ্ববিদ্যালয়ের নাম · পাসিং সাল</div>
+          <div class="font-medium text-ink">B.Sc.Electrical & Electronic Engineering (EEE))</div>
+          <div class="text-muted text-xs mt-0.5">Khulna University of Engineering and Technology (KUET)</div>
         </div>
         <div>
           <div class="font-medium text-ink">HSC / Diploma (প্রযোজ্য হলে)</div>
@@ -244,11 +247,11 @@
           <span class="font-mono text-xs text-muted">Status / Year</span>
         </li>
         <li class="flex items-center justify-between gap-3 pb-2 border-b editorial-rule">
-          <span>Fortinet NSE / MikroTik MTCNA</span>
+          <span>CCNP, CNS, MTCRE, CyberOPs</span>
           <span class="font-mono text-xs text-muted">Status / Year</span>
         </li>
         <li class="flex items-center justify-between gap-3">
-          <span>Data Center / Power Spec Note</span>
+          <span>Data Center / Power Systems Note</span>
           <span class="font-mono text-xs text-muted">Verified</span>
         </li>
       </ul>
@@ -265,7 +268,7 @@
           </p>
           <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono">
             <button id="copyEmailFooter" type="button" class="text-accent hover:underline">socnet19@gmail.com</button>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink underline underline-offset-4">
+            <a href="https://www.linkedin.com/in/ad-biswas/" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink underline underline-offset-4">
               LinkedIn Profile ↗
             </a>
           </div>
@@ -287,7 +290,7 @@
       </div>
       <div class="mt-10 pt-6 border-t editorial-rule flex flex-col sm:flex-row justify-between gap-2 text-xs font-mono text-muted">
         <span>© <span id="year"></span> Atish Dipankar Biswas</span>
-        <span>Editorial Portfolio · Olive Paper System</span>
+        <span>Editorial Portfolio · Executive Slate System</span>
       </div>
     </footer>
   </main>
