@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atish Dipankar Biswas — Network Engineer &amp; Writer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F5F1',
+            paperAlt: '#EFECE6',
+            ink: '#171717',
+            muted: '#52525B',
+            line: '#E4E2DC',
+            accent: '#1E4E5F',
+            accentSoft: '#E7F0F3'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F6F5F1;
+      color: #171717;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .editorial-rule { border-color: #E4E2DC; }
+    .drawer-backdrop { background: rgba(23, 23, 23, 0.45); backdrop-filter: blur(2px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-accentSoft selection:text-accent">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur border-b editorial-rule">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#overview" class="font-serif text-xl tracking-tight text-ink hover:text-accent transition">
+        Atish Dipankar Biswas
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm text-muted">
+        <a href="#overview" class="hover:text-ink transition" data-i18n="nav_overview">Overview</a>
+        <a href="#case-studies" class="hover:text-ink transition" data-i18n="nav_cases">Case Studies</a>
+        <a href="#writing" class="hover:text-ink transition" data-i18n="nav_writing">Writing</a>
+        <a href="#about" class="hover:text-ink transition" data-i18n="nav_about">About</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg border editorial-rule font-mono text-xs text-muted hover:text-ink hover:border-ink/40 transition" aria-label="Toggle language">
+          EN / বাং
+        </button>
+        <button id="openContactBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-accent text-white text-sm font-medium hover:opacity-95 transition" data-i18n="btn_contact">
+          Contact
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Navigation Strip -->
+    <div class="flex md:hidden items-center justify-around border-t editorial-rule py-2 text-xs text-muted bg-paper">
+      <a href="#overview" class="px-2 py-1 hover:text-ink" data-i18n="nav_overview">Overview</a>
+      <a href="#case-studies" class="px-2 py-1 hover:text-ink" data-i18n="nav_cases">Case Studies</a>
+      <a href="#writing" class="px-2 py-1 hover:text-ink" data-i18n="nav_writing">Writing</a>
+      <a href="#about" class="px-2 py-1 hover:text-ink" data-i18n="nav_about">About</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8">
+    <!-- 1. Hero / Overview -->
+    <section id="overview" class="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b editorial-rule">
+      <p class="font-mono text-xs uppercase tracking-widest text-accent mb-4" data-i18n="eyebrow">
+        Network Infrastructure · Data Center · Security · Power Systems
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl leading-[1.08] tracking-tight text-ink max-w-4xl" data-i18n="hero_title">
+        Resilient networks, disciplined specifications, and essays on systems and cinema.
+      </h1>
+      <p class="mt-6 text-base sm:text-lg leading-relaxed text-muted max-w-2xl" data-i18n="hero_bio">
+        I am Atish Dipankar Biswas, a Network Engineer based in Bangladesh. Alongside core infrastructure, security, and power-system work, I periodically support Network Tender &amp; RFP technical specifications—and write essays plus film breakdowns for a movie explanation channel.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#case-studies" class="px-5 py-2.5 rounded-lg bg-ink text-paper text-sm font-medium hover:bg-accent transition" data-i18n="cta_cases">
+          Inspect Case Studies
+        </a>
+        <button id="copyEmailHero" type="button" class="px-4 py-2.5 rounded-lg border editorial-rule bg-paperAlt text-ink text-sm font-medium hover:border-accent transition flex items-center gap-2">
+          <span class="font-mono text-xs text-accent">socnet19@gmail.com</span>
+          <span id="copyFeedback" class="text-xs text-muted" data-i18n="copy_email">Copy</span>
+        </button>
+      </div>
+
+      <!-- Subtle 3-Metric Strip -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 border-t border-b editorial-rule divide-y sm:divide-y-0 sm:divide-x divide-line">
+        <div class="py-5 sm:pr-6">
+          <div class="font-mono text-2xl text-ink">N+1 / 2N</div>
+          <div class="text-xs text-muted mt-1" data-i18n="metric_1">Redundancy &amp; power-path design focus</div>
+        </div>
+        <div class="py-5 sm:px-6">
+          <div class="font-mono text-2xl text-ink">4–5 / yr</div>
+          <div class="text-xs text-muted mt-1" data-i18n="metric_2">Periodic Network Tender &amp; RFP spec cycles</div>
+        </div>
+        <div class="py-5 sm:pl-6">
+          <div class="font-mono text-2xl text-ink">Essays &amp; Film</div>
+          <div class="text-xs text-muted mt-1" data-i18n="metric_3">Technical notes &amp; movie explanation pacing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Featured Case Studies / Architecture Notes -->
+    <section id="case-studies" class="py-16 sm:py-20 border-b editorial-rule">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="cases_eyebrow">Sanitized Architecture Notes</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1" data-i18n="cases_title">Case Studies &amp; Specs</h2>
+        </div>
+        <div id="caseFilters" class="flex flex-wrap gap-2" role="group" aria-label="Filter case studies">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border bg-accent text-white border-accent">All</button>
+          <button data-filter="dc-power" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink">Data Center &amp; Power</button>
+          <button data-filter="security" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink">Security</button>
+          <button data-filter="rfp" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink">Tender &amp; RFP</button>
+        </div>
+      </div>
+
+      <div id="caseGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 3. Writing & Essays -->
+    <section id="writing" class="py-16 sm:py-20 border-b editorial-rule">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="writing_eyebrow">Reader &amp; Field Notes</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1" data-i18n="writing_title">Writing &amp; Essays</h2>
+        </div>
+        <div id="writingFilters" class="flex flex-wrap gap-2" role="group" aria-label="Filter essays">
+          <button data-wfilter="all" class="wfilter-btn px-3 py-1.5 rounded-lg text-xs font-mono border bg-ink text-paper border-ink">All</button>
+          <button data-wfilter="infrastructure" class="wfilter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink">Infrastructure</button>
+          <button data-wfilter="film" class="wfilter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink">Film &amp; Pacing</button>
+        </div>
+      </div>
+
+      <div id="writingList" class="divide-y divide-line border-t border-b editorial-rule"></div>
+    </section>
+
+    <!-- 4. About, Capabilities & Field Setup -->
+    <section id="about" class="py-16 sm:py-20 border-b editorial-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about_eyebrow">Practice &amp; Framing</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1" data-i18n="about_title">About &amp; Capabilities</h2>
+          <p class="mt-5 text-sm sm:text-base leading-relaxed text-muted" data-i18n="about_p1">
+            My primary work centers on enterprise routing, switching, data center segmentation, perimeter security, and power-continuity coordination. Rather than inflating occasional procurement tasks into a separate title, I frame Network Tender &amp; RFP Specs accurately: periodic technical specification drafting, BoQ sanity checks, and vendor compliance reviews.
+          </p>
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-muted" data-i18n="about_p2">
+            Outside rack elevations, I study narrative pacing—how tension builds in thrillers and how a movie explanation channel can stay clear, transformative, and respectful of fair-use boundaries.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-paperAlt border editorial-rule font-mono text-xs text-ink">Network Infrastructure</span>
+            <span class="px-3 py-1 rounded-full bg-paperAlt border editorial-rule font-mono text-xs text-ink">Data Center &amp; Security</span>
+            <span class="px-3 py-1 rounded-full bg-paperAlt border editorial-rule font-mono text-xs text-ink">Power Systems</span>
+            <span class="px-3 py-1 rounded-full bg-paperAlt border editorial-rule font-mono text-xs text-ink">Network Tender &amp; RFP Specs</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border editorial-rule bg-paperAlt p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs uppercase tracking-wider text-accent">Field Setup</span>
+              <button id="openSetupDrawer" type="button" class="text-xs font-mono text-ink underline underline-offset-4 hover:text-accent">
+                Workflow Notes →
+              </button>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Lightweight post-production workflow tailored for integrated graphics: proxy clips, clean voiceover gain staging, and 1080p delivery without heavy VRAM bottlenecks.
+            </p>
+            <dl class="mt-5 space-y-2.5 text-xs font-mono border-t editorial-rule pt-4">
+              <div class="flex justify-between gap-4">
+                <dt class="text-muted">Editing Mode</dt>
+                <dd class="text-ink text-right">Proxy-first (720p/540p)</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-muted">Delivery Target</dt>
+                <dd class="text-ink text-right">1080p H.264 / -14 LUFS</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-muted">Privacy Hygiene</dt>
+                <dd class="text-ink text-right">No PII / Sanitized Specs</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Footer / Inquiry -->
+    <footer class="py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-6">
+          <div class="font-serif text-2xl text-ink">Atish Dipankar Biswas</div>
+          <p class="text-sm text-muted mt-2 max-w-md">
+            Available for architecture reviews, sanitized technical advisory, and editorial collaborations.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono">
+            <button id="copyEmailFooter" type="button" class="text-accent hover:underline">socnet19@gmail.com</button>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink underline underline-offset-4">
+              LinkedIn Profile ↗
+            </a>
+          </div>
+        </div>
+        <form id="footerForm" class="md:col-span-6 rounded-2xl border editorial-rule bg-paperAlt p-5 space-y-3" novalidate>
+          <div class="font-mono text-xs uppercase tracking-wider text-muted">Quick Inquiry</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="fName" type="text" placeholder="Your name" class="w-full rounded-lg border editorial-rule bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+            <input id="fEmail" type="email" placeholder="you@example.com" class="w-full rounded-lg border editorial-rule bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <textarea id="fMsg" rows="2" placeholder="Topic: infrastructure, RFP spec review, or essay..." class="w-full rounded-lg border editorial-rule bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent"></textarea>
+          <div class="flex items-center justify-between gap-3">
+            <span id="fStatus" class="text-xs text-muted"></span>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-accent text-white text-xs font-medium hover:opacity-95 transition">
+              Send Note
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="mt-10 pt-6 border-t editorial-rule flex flex-col sm:flex-row justify-between gap-2 text-xs font-mono text-muted">
+        <span>© <span id="year"></span> Atish Dipankar Biswas</span>
+        <span>Editorial Portfolio · Warm Paper System</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Case Study / Spec Drawer -->
+  <div id="caseDrawer" class="fixed inset-0 z-50 hidden drawer-backdrop flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="w-full max-w-2xl bg-paper h-full overflow-y-auto border-l editorial-rule p-6 sm:p-8 flex flex-col">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b editorial-rule">
+        <div>
+          <span id="drawerDomain" class="font-mono text-xs uppercase tracking-wider text-accent"></span>
+          <h3 id="drawerTitle" class="font-serif text-2xl sm:text-3xl text-ink mt-1"></h3>
+        </div>
+        <button id="closeCaseDrawer" type="button" class="px-3 py-1.5 rounded-lg border editorial-rule text-xs font-mono text-muted hover:text-ink">
+          Close ✕
+        </button>
+      </div>
+      <div id="drawerBody" class="py-6 space-y-6 text-sm leading-relaxed text-muted"></div>
+    </div>
+  </div>
+
+  <!-- Essay Reader Drawer -->
+  <div id="essayDrawer" class="fixed inset-0 z-50 hidden drawer-backdrop flex justify-end" role="dialog" aria-modal="true" aria-labelledby="essayTitle">
+    <div class="w-full max-w-2xl bg-paper h-full overflow-y-auto border-l editorial-rule p-6 sm:p-8 flex flex-col">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b editorial-rule">
+        <div>
+          <span id="essayMeta" class="font-mono text-xs text-accent"></span>
+          <h3 id="essayTitle" class="font-serif text-2xl sm:text-3xl text-ink mt-1"></h3>
+        </div>
+        <button id="closeEssayDrawer" type="button" class="px-3 py-1.5 rounded-lg border editorial-rule text-xs font-mono text-muted hover:text-ink">
+          Close ✕
+        </button>
+      </div>
+      <article id="essayBody" class="py-6 space-y-4 text-base leading-relaxed text-ink/90"></article>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden drawer-backdrop items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md rounded-2xl border editorial-rule bg-paper p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ink">Direct Contact</h3>
+        <button id="closeContactModal" type="button" class="px-2.5 py-1 rounded-lg border editorial-rule text-xs font-mono text-muted hover:text-ink">✕</button>
+      </div>
+      <p class="text-sm text-muted">
+        Send a direct note to <span class="font-mono text-ink">socnet19@gmail.com</span>. No phone number or street address is published here.
+      </p>
+      <form id="modalForm" class="space-y-3" novalidate>
+        <input id="mName" type="text" placeholder="Name" class="w-full rounded-lg border editorial-rule bg-paperAlt px-3 py-2 text-sm text-ink" />
+        <input id="mEmail" type="email" placeholder="Email" class="w-full rounded-lg border editorial-rule bg-paperAlt px-3 py-2 text-sm text-ink" />
+        <textarea id="mMsg" rows="3" placeholder="How can we collaborate?" class="w-full rounded-lg border editorial-rule bg-paperAlt px-3 py-2 text-sm text-ink"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <span id="mStatus" class="text-xs text-muted"></span>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-accent text-white text-sm font-medium">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CASE_STUDIES = [
+      {
+        id: 'dc-segmentation',
+        domain: 'dc-power',
+        label: 'Data Center & Power',
+        title: 'Dual-Fabric Spine-Leaf & A/B Rack Power Alignment',
+        summary: 'Aligning top-of-rack switching redundancy with dual ATS/UPS feeds so single-circuit maintenance never triggers control-plane flap.',
+        tradeoffs: 'Chose deterministic BGP ECMP over MLAG-only spans where vendor firmware cycles diverged; enforced strict rack-level circuit labeling.',
+        redundancy: '2N upstream utility/UPS feeds with independent PDU banks and out-of-band management VLAN isolation.',
+        matrix: [
+          { item: 'Dual PSU Hot-Swap', req: 'Mandatory', status: 'Compliant' },
+          { item: 'Out-of-Band Mgmt VRF', req: 'Required', status: 'Verified' },
+          { item: 'ATS Transfer Time', req: '< 12 ms', status: 'Sanitized Target' }
+        ]
+      },
+      {
+        id: 'edge-security',
+        domain: 'security',
+        label: 'Security',
+        title: 'East-West Micro-Segmentation & Perimeter Hardening',
+        summary: 'Reducing blast radius between management, storage, and application zones via explicit policy zones and telemetry logging.',
+        tradeoffs: 'Rolled out deny-by-default rules in staged audit windows to prevent silent breakage on legacy NTP and syslog agents.',
+        redundancy: 'Active/passive HA firewall pairs with stateful session sync and automated config snapshots.',
+        matrix: [
+          { item: 'Role-Based ACLs', req: 'Mandatory', status: 'Compliant' },
+          { item: 'Syslog / SIEM Export', req: 'Encrypted', status: 'Verified' },
+          { item: 'Mgmt Plane Allowlist', req: 'Jump Host Only', status: 'Sanitized Target' }
+        ]
+      },
+      {
+        id: 'rfp-matrix',
+        domain: 'rfp',
+        label: 'Tender & RFP',
+        title: 'Sanitized Network Tender & RFP Compliance Framework',
+        summary: 'Illustrative specification structure used during periodic (4–5/yr) procurement cycles to prevent under-specced optics or missing support SLAs.',
+        tradeoffs: 'Balanced open-standards transceiver requirements against proprietary lock-in while keeping BoQ line items auditable.',
+        redundancy: 'Required spare SFP/PSU ratios and clear RMA turnaround tiers in commercial evaluation.',
+        matrix: [
+          { item: 'Routing Protocol Parity', req: 'OSPF / BGP / EVPN', status: 'Illustrative' },
+          { item: 'BoQ Spare Allocation', req: '5–10% Critical', status: 'Illustrative' },
+          { item: 'Warranty & Firmware', req: '3-Yr + Security', status: 'Illustrative' }
+        ]
+      },
+      {
+        id: 'power-audit',
+        domain: 'dc-power',
+        label: 'Data Center & Power',
+        title: 'Thermal & Load-Balance Review for Edge Closets',
+        summary: 'Auditing harmonic load, cable dressing, and battery runtime assumptions before adding high-density compute blades.',
+        tradeoffs: 'Deferred an unvetted density upgrade until airflow containment and breaker headroom were verified.',
+        redundancy: 'N+1 battery strings with periodic load-bank verification notes.',
+        matrix: [
+          { item: 'Load Utilization Cap', req: '< 70% Sustained', status: 'Compliant' },
+          { item: 'Environmental Sensors', req: 'Temp / Humidity', status: 'Verified' },
+          { item: 'Emergency EPO Guard', req: 'Code Aligned', status: 'Sanitized Target' }
+        ]
+      }
+    ];
+
+    const ESSAYS = [
+      {
+        id: 'resilience-boring',
+        category: 'infrastructure',
+        tag: 'Infrastructure',
+        readTime: '5 min read',
+        title: 'Why Boring Topologies Survive Audits and Outages',
+        paragraphs: [
+          'Complex designs look impressive on a whiteboard until an on-call engineer has to diagnose a partial failure at 02:00. In real data centers, clarity of ownership beats cleverness.',
+          'When power paths, VLAN boundaries, and naming conventions match physical reality, troubleshooting shrinks from guesswork to verification. Documentation should explain why a constraint exists, not merely list interfaces.'
+        ]
+      },
+      {
+        id: 'movie-pacing-proxies',
+        category: 'film',
+        tag: 'Film & Pacing',
+        readTime: '6 min read',
+        title: 'Movie Explanation Pacing, Fair-Use Framing & Proxy Workflows',
+        paragraphs: [
+          'A strong movie explanation earns attention through structure: a sharp hook, thematic context, and disciplined cuts—never by dumping raw plot summaries over unbroken studio clips.',
+          'On the technical side, integrated graphics do not have to stall production. Generating lightweight proxy clips, staging voiceover loudness first, and exporting clean 1080p keeps momentum high without waiting on heavy VRAM.'
+        ]
+      },
+      {
+        id: 'rfp-honesty',
+        category: 'infrastructure',
+        tag: 'Infrastructure',
+        readTime: '4 min read',
+        title: 'Writing Honest Technical Specs Without Vendor Theater',
+        paragraphs: [
+          'Copy-pasted datasheets rarely protect a buyer. Good RFP specifications state observable outcomes, failure modes, and lifecycle obligations in plain language.',
+          'Even when contributing to tenders only a few times a year, keeping a sanitized compliance checklist prevents expensive omissions later.'
+        ]
+      }
+    ];
+
+    const I18N = {
+      en: {
+        nav_overview: 'Overview',
+        nav_cases: 'Case Studies',
+        nav_writing: 'Writing',
+        nav_about: 'About',
+        btn_contact: 'Contact',
+        eyebrow: 'Network Infrastructure · Data Center · Security · Power Systems',
+        hero_title: 'Resilient networks, disciplined specifications, and essays on systems and cinema.',
+        hero_bio: 'I am Atish Dipankar Biswas, a Network Engineer based in Bangladesh. Alongside core infrastructure, security, and power-system work, I periodically support Network Tender & RFP technical specifications—and write essays plus film breakdowns for a movie explanation channel.',
+        cta_cases: 'Inspect Case Studies',
+        copy_email: 'Copy',
+        metric_1: 'Redundancy & power-path design focus',
+        metric_2: 'Periodic Network Tender & RFP spec cycles',
+        metric_3: 'Technical notes & movie explanation pacing',
+        cases_eyebrow: 'Sanitized Architecture Notes',
+        cases_title: 'Case Studies & Specs',
+        writing_eyebrow: 'Reader & Field Notes',
+        writing_title: 'Writing & Essays',
+        about_eyebrow: 'Practice & Framing',
+        about_title: 'About & Capabilities',
+        about_p1: 'My primary work centers on enterprise routing, switching, data center segmentation, perimeter security, and power-continuity coordination. Rather than inflating occasional procurement tasks into a separate title, I frame Network Tender & RFP Specs accurately: periodic technical specification drafting, BoQ sanity checks, and vendor compliance reviews.',
+        about_p2: 'Outside rack elevations, I study narrative pacing—how tension builds in thrillers and how a movie explanation channel can stay clear, transformative, and respectful of fair-use boundaries.'
+      },
+      bn: {
+        nav_overview: 'ওভারভিউ',
+        nav_cases: 'কেস স্টাডি',
+        nav_writing: 'লেখালেখি',
+        nav_about: 'পরিচিতি',
+        btn_contact: 'যোগাযোগ',
+        eyebrow: 'নেটওয়ার্ক ইনফ্রাস্ট্রাকচার · ডেটা সেন্টার · সিকিউরিটি · পাওয়ার সিস্টেম',
+        hero_title: 'স্থিতিস্থাপক নেটওয়ার্ক, সুশৃঙ্খল স্পেসিফিকেশন এবং সিস্টেম ও সিনেমার প্রবন্ধ।',
+        hero_bio: 'আমি অতীশ দীপঙ্কর বিশ্বাস, একজন নেটওয়ার্ক ইঞ্জিনিয়ার। মূল ইনফ্রাস্ট্রাকচার, সিকিউরিটি ও পাওয়ার সিস্টেমের পাশাপাশি বছরে কয়েকবার নেটওয়ার্ক টেন্ডার ও RFP স্পেসিফিকেশনে যুক্ত থাকি—আর মুভি এক্সপ্লেনেশনের জন্য স্ক্রিপ্ট ও নোট লিখি।',
+        cta_cases: 'কেস স্টাডি দেখুন',
+        copy_email: 'কপি',
+        metric_1: 'রিডানড্যান্সি ও পাওয়ার-পাথ ডিজাইনে গুরুত্ব',
+        metric_2: 'বছরে ৪–৫ বার টেন্ডার/RFP স্পেসিফিকেশন',
+        metric_3: 'টেকনিক্যাল নোট ও মুভি পেসিং বিশ্লেষণ',
+        cases_eyebrow: 'স্যানিটাইজড আর্কিটেকচার নোট',
+        cases_title: 'কেস স্টাডি ও স্পেকস',
+        writing_eyebrow: 'রিডার ও ফিল্ড নোট',
+        writing_title: 'লেখালেখি ও প্রবন্ধ',
+        about_eyebrow: 'কাজের পরিধি',
+        about_title: 'পরিচিতি ও দক্ষতা',
+        about_p1: 'আমার মূল কাজ রাউটিং, সুইচিং, ডেটা সেন্টার সেগমেন্টেশন, সিকিউরিটি ও পাওয়ার কন্টিনিউটি ঘিরে। বছরে কয়েকবারের টেন্ডার/RFP কাজকে আলাদা পদবি না বানিয়ে স্পেসিফিকেশন ও কমপ্লায়েন্স সাপোর্ট হিসেবেই রাখা হয়।',
+        about_p2: 'র‍্যাক ও টপোলজির বাইরে সিনেমার পেসিং, ফেয়ার-ইউজ কাঠামো এবং প্রক্সি-ভিত্তিক হালকা এডিটিং ওয়ার্কফ্লো নিয়ে কাজ করি।'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentCaseFilter = 'all';
+    let currentWritingFilter = 'all';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function applyLang() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function renderCases() {
+      const grid = document.getElementById('caseGrid');
+      const items = currentCaseFilter === 'all'
+        ? CASE_STUDIES
+        : CASE_STUDIES.filter((c) => c.domain === currentCaseFilter);
+
+      grid.innerHTML = items.map((c) => `
+        <article class="rounded-2xl border editorial-rule bg-paperAlt/60 hover:bg-paperAlt p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent">${c.label}</span>
+              <span class="font-mono text-[11px] text-muted">Sanitized</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ink mt-2">${c.title}</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">${c.summary}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t editorial-rule flex items-center justify-between">
+            <span class="font-mono text-xs text-muted">Matrix + Trade-offs</span>
+            <button type="button" data-case-id="${c.id}" class="open-case-btn text-xs font-mono text-accent hover:underline">
+              Inspect Note →
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.open-case-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openCaseDrawer(btn.getAttribute('data-case-id')));
+      });
+    }
+
+    function openCaseDrawer(id) {
+      const item = CASE_STUDIES.find((c) => c.id === id);
+      if (!item) return;
+      document.getElementById('drawerDomain').textContent = item.label;
+      document.getElementById('drawerTitle').textContent = item.title;
+      document.getElementById('drawerBody').innerHTML = `
+        <p class="text-ink/90">${item.summary}</p>
+        <div class="rounded-xl border editorial-rule bg-paperAlt p-4 space-y-2">
+          <div class="font-mono text-xs uppercase text-accent">Topology Trade-offs</div>
+          <p>${item.tradeoffs}</p>
+        </div>
+        <div class="rounded-xl border editorial-rule bg-paperAlt p-4 space-y-2">
+          <div class="font-mono text-xs uppercase text-accent">Redundancy Notes</div>
+          <p>${item.redundancy}</p>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs uppercase text-ink">Technical Compliance Matrix</span>
+            <span class="font-mono text-[11px] text-muted">Sanitized / Illustrative</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border editorial-rule">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-paperAlt text-muted border-b editorial-rule">
+                <tr><th class="p-3">Parameter</th><th class="p-3">Baseline</th><th class="p-3">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                ${item.matrix.map((row) => `
+                  <tr><td class="p-3 text-ink">${row.item}</td><td class="p-3">${row.req}</td><td class="p-3 text-accent">${row.status}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseDrawer').classList.remove('hidden');
+    }
+
+    function renderWriting() {
+      const list = document.getElementById('writingList');
+      const items = currentWritingFilter === 'all'
+        ? ESSAYS
+        : ESSAYS.filter((e) => e.category === currentWritingFilter);
+
+      list.innerHTML = items.map((e) => `
+        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-3 font-mono text-xs text-muted">
+              <span class="text-accent">${e.tag}</span>
+              <span>·</span>
+              <span>${e.readTime}</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl text-ink mt-1">${e.title}</h3>
+          </div>
+          <button type="button" data-essay-id="${e.id}" class="open-essay-btn self-start sm:self-center px-3.5 py-1.5 rounded-lg border editorial-rule bg-paperAlt text-xs font-mono text-ink hover:border-accent transition">
+            Read Essay →
+          </button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.open-essay-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openEssayDrawer(btn.getAttribute('data-essay-id')));
+      });
+    }
+
+    function openEssayDrawer(id) {
+      const essay = ESSAYS.find((e) => e.id === id);
+      if (!essay) return;
+      document.getElementById('essayMeta').textContent = `${essay.tag} · ${essay.readTime}`;
+      document.getElementById('essayTitle').textContent = essay.title;
+      document.getElementById('essayBody').innerHTML = essay.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      document.getElementById('essayDrawer').classList.remove('hidden');
+    }
+
+    function copyEmail(statusEl) {
+      const email = 'socnet19@gmail.com';
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (statusEl) {
+          const prev = statusEl.textContent;
+          statusEl.textContent = 'Copied';
+          setTimeout(() => { statusEl.textContent = prev; }, 1800);
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = email;
+      }
+    }
+
+    function wireForm(formId, emailId, msgId, statusId) {
+      const form = document.getElementById(formId);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById(emailId).value.trim();
+        const msg = document.getElementById(msgId).value.trim();
+        const status = document.getElementById(statusId);
+        if (!email || !email.includes('@')) {
+          status.textContent = 'Please enter a valid email.';
+          status.className = 'text-xs text-red-700';
+          return;
+        }
+        if (msg.length < 6) {
+          status.textContent = 'Add a short note first.';
+          status.className = 'text-xs text-red-700';
+          return;
+        }
+        status.textContent = 'Draft validated locally. Ready to send via socnet19@gmail.com.';
+        status.className = 'text-xs text-accent';
+        form.reset();
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'bn' : 'en';
+      applyLang();
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCaseFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono border bg-accent text-white border-accent';
+        renderCases();
+      });
+    });
+
+    document.querySelectorAll('.wfilter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentWritingFilter = btn.getAttribute('data-wfilter');
+        document.querySelectorAll('.wfilter-btn').forEach((b) => {
+          b.className = 'wfilter-btn px-3 py-1.5 rounded-lg text-xs font-mono border editorial-rule bg-paperAlt text-muted hover:text-ink';
+        });
+        btn.className = 'wfilter-btn px-3 py-1.5 rounded-lg text-xs font-mono border bg-ink text-paper border-ink';
+        renderWriting();
+      });
+    });
+
+    document.getElementById('copyEmailHero').addEventListener('click', () => copyEmail(document.getElementById('copyFeedback')));
+    document.getElementById('copyEmailFooter').addEventListener('click', (e) => copyEmail(e.currentTarget));
+
+    const contactModal = document.getElementById('contactModal');
+    document.getElementById('openContactBtn').addEventListener('click', () => {
+      contactModal.classList.remove('hidden');
+      contactModal.classList.add('flex');
+    });
+    document.getElementById('closeContactModal').addEventListener('click', () => {
+      contactModal.classList.add('hidden');
+      contactModal.classList.remove('flex');
+    });
+
+    document.getElementById('closeCaseDrawer').addEventListener('click', () => document.getElementById('caseDrawer').classList.add('hidden'));
+    document.getElementById('closeEssayDrawer').addEventListener('click', () => document.getElementById('essayDrawer').classList.add('hidden'));
+    document.getElementById('openSetupDrawer').addEventListener('click', () => openEssayDrawer('movie-pacing-proxies'));
+
+    wireForm('footerForm', 'fEmail', 'fMsg', 'fStatus');
+    wireForm('modalForm', 'mEmail', 'mMsg', 'mStatus');
+
+    renderCases();
+    renderWriting();
+    applyLang();
+  </script>
+</body>
+</html>
